@@ -55,3 +55,48 @@ Desktop.ini
 # Logs
 # =========================
 *.log
+
+# Security
+*.pem
+*.key
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.certSigningRequest
+*.secret
+*.secrets
+credentials.json
+service-account*.json
+google-services.json
+GoogleService-Info.plist
+
+# Local databases and health data
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.realm
+*.realm.lock
+exports/
+backups/
+userdata/
+
+# Local configuration
+*.local
+.envrc
+
+# Additional security
+*.pkcs12
+*.der
+*.crt
+*.token
+*.credentials
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-journal
+*.sqlite-journal
+*.sqlite3-journal
+*.xcresult
