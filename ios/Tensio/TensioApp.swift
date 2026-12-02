@@ -49,7 +49,11 @@ extension View {func panel()->some View{self.frame(maxWidth:.infinity,alignment:
 struct MeasureForm:View {
  @Environment(\.modelContext) private var context
  let profile:Profile;let onSave:()->Void
- @State private var s="",d="",pulse="",note="",error=""
+ @State private var s = ""
+ @State private var d = ""
+ @State private var pulse = ""
+ @State private var note = ""
+ @State private var error = ""
  var valid:Bool {guard let a=Int(s),let b=Int(d) else{return false};return (40...350).contains(a)&&(20...250).contains(b)&&a>b&&(pulse.isEmpty||(20...300).contains(Int(pulse) ?? 0))}
  var body:some View{Form{Section("Au repos depuis 5 minutes"){TextField("Systolique (mmHg)",text:$s).keyboardType(.numberPad);TextField("Diastolique (mmHg)",text:$d).keyboardType(.numberPad);TextField("Pouls (facultatif)",text:$pulse).keyboardType(.numberPad);TextField("Notes",text:$note,axis:.vertical)};Button("Enregistrer"){guard let a=Int(s),let b=Int(d),valid else{return};let r=Reading(s:a,d:b,pulse:pulse,note:note);profile.readings.append(r);do{try context.save();s="";d="";pulse="";note="";onSave()}catch{context.rollback();self.error="Impossible d’enregistrer."}}.disabled(!valid);if !error.isEmpty{Text(error)}}.navigationTitle("Nouvelle mesure")}
 }
@@ -57,6 +61,11 @@ struct ProfileForm:View {
  @Environment(\.modelContext) private var context
  @Environment(\.dismiss) private var dismiss
  let profile:Profile?;let onSave:(Profile)->Void
- @State private var name="",age="",sex="Non précisé",height="",weight="",error=""
+ @State private var name = ""
+ @State private var age = ""
+ @State private var sex = "Non précisé"
+ @State private var height = ""
+ @State private var weight = ""
+ @State private var error = ""
  var body:some View{NavigationStack{Form{TextField("Prénom",text:$name);TextField("Âge",text:$age).keyboardType(.numberPad);Picker("Sexe",selection:$sex){ForEach(["Non précisé","Femme","Homme","Autre"],id:\.self){Text($0)}};TextField("Taille (cm)",text:$height).keyboardType(.decimalPad);TextField("Poids (kg)",text:$weight).keyboardType(.decimalPad);Button("Enregistrer"){guard let a=Int(age),(18...120).contains(a) else{return};let p=profile ?? Profile(name:name,age:a,sex:sex,height:height,weight:weight);p.name=name;p.age=a;p.sex=sex;p.height=height;p.weight=weight;if profile==nil{context.insert(p)};do{try context.save();onSave(p)}catch{context.rollback();self.error="Impossible d’enregistrer."}}.disabled(name.trimmingCharacters(in:.whitespaces).isEmpty || !(18...120).contains(Int(age) ?? 0));if !error.isEmpty{Text(error)}}.navigationTitle("Profil").toolbar{ToolbarItem(placement:.cancellationAction){Button("Annuler"){dismiss()}}}.onAppear{if let p=profile{name=p.name;age=String(p.age);sex=p.sex;height=p.height;weight=p.weight}}}}
 }
