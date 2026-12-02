@@ -1,0 +1,16 @@
+name: Tensio
+options:
+  deploymentTarget:
+    iOS: '17.0'
+targets:
+  Tensio:
+    type: application
+    platform: iOS
+    sources: [Tensio]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.tensio.app
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: '5.0'
+        INFOPLIST_KEY_CFBundleDisplayName: Tensio
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES

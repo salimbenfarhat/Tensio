@@ -1,0 +1,3 @@
+# Tensio iOS
+macOS, Xcode 16 ou supérieur, iOS 17 minimum. Installer XcodeGen (`brew install xcodegen`), puis `xcodegen generate` dans ce dossier. Ouvrir Tensio.xcodeproj, choisir un simulateur et Run. Pour un iPhone, configurer Signing & Capabilities avec votre équipe Apple.
+SwiftUI, SwiftData et Swift Charts. Profils adultes, saisie manuelle, historique, conseils indicatifs. Données locales, non synchronisées par l'application. Pas de validation médicale ni de test sur appareil. Pas de rappels, export ou chiffrement applicatif spécifique. Syntaxe Swift analysée, compilation SDK iOS non effectuée.

@@ -1,0 +1,57 @@
+# =========================
+# IDE
+# =========================
+.idea/
+*.iml
+.vscode/
+
+# =========================
+# Android
+# =========================
+.gradle/
+.kotlin/
+**/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+
+# =========================
+# iOS
+# =========================
+DerivedData/
+*.xcodeproj/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.xcarchive
+*.mobileprovision
+*.p12
+*.p8
+*.cer
+.swiftpm/
+.build/
+
+# =========================
+# Secrets
+# =========================
+.env
+.env.*
+secrets.properties
+
+# =========================
+# System
+# =========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# =========================
+# Logs
+# =========================
+*.log
